@@ -1,0 +1,41 @@
+---
+config:
+  theme: redux-dark-color
+  look: neo
+---
+sequenceDiagram
+    autonumber
+    actor User
+    participant Obj1 as Object1
+    participant Obj2 as Object2
+    participant Obj3 as Object3
+
+    User ->> Obj1: Open Object1 dialog
+    activate Obj1
+
+    User ->> Obj1: Enter n, min, max
+    Obj1 ->> Obj1: Validate and normalize values
+
+    alt min greater than max
+        Obj1 ->> Obj1: Swap min and max
+    else n is less than or equal to zero
+        Obj1 ->> Obj1: Set n to 1
+    end
+
+    Obj1 ->> Obj2: GenerateRandomNumbers(n, min, max)
+    activate Obj2
+    Obj2 ->> Obj2: Generate n random numbers
+    Obj2 ->> Obj2: Format generated numbers
+    Obj2 -->> User: DisplayRandomNumbers(numbers)
+    Obj2 ->> Obj2: Copy numbers to clipboard
+    deactivate Obj2
+
+    Obj2 ->> Obj3: Send generated numbers via clipboard
+    activate Obj3
+    Obj3 ->> Obj3: ReadFromClipboard()
+    Obj3 ->> Obj3: Sort numbers
+    Obj3 -->> Obj1: Return sorted numbers
+    deactivate Obj3
+
+    Obj1 -->> User: Close dialog and show sorted numbers
+    deactivate Obj1

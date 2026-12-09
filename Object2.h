@@ -10,12 +10,9 @@
 #include <stdexcept>
 #include <functional>
 
-using SortClipboardNumbersCallback = std::function<void(HWND)>;
-
 class Object2 {
 private:
 	std::vector<int> _random_numbers;
-	SortClipboardNumbersCallback sortClipboardNumbersCallback;
 
 	std::wstring FormatNumbers() const;
 	void SaveToClipboard(HWND hwnd, const std::wstring& text);
@@ -25,6 +22,4 @@ public:
 	
 	void GenerateRandomNumbers(std::vector<int> numbers);
 	void DisplayRandomNumbers(HWND hwnd);
-
-	void SetSortClipboardNumbersCallback(SortClipboardNumbersCallback callback);
 };

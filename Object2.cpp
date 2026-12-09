@@ -70,19 +70,10 @@ void Object2::SaveToClipboard(HWND hwnd, const std::wstring& text) {
     CloseClipboard();
 }
 
-void Object2::SetSortClipboardNumbersCallback(
-    SortClipboardNumbersCallback callback) {
-    sortClipboardNumbersCallback = callback;
-}
-
 void Object2::DisplayRandomNumbers(HWND hParent) {
     std::wstring outputText = FormatNumbers();
 
     SaveToClipboard(hParent, outputText);
 
     MessageBoxW(hParent, outputText.c_str(), L"Object2 - Generated Random Numbers", MB_OK | MB_ICONINFORMATION);
-
-    if (sortClipboardNumbersCallback) {
-        sortClipboardNumbersCallback(hParent);
-    }
 }

@@ -34,10 +34,13 @@ HWND g_mainWindow = nullptr;
 
 void InitializeConsole();
 
-void SendNumbers(const std::vector<int>& numbers)
+void SendNumbers(const std::vector<int> &InutNnumbers)
 {
-    g_object2.GenerateRandomNumbers(numbers);
+    g_object2.GenerateRandomNumbers(InutNnumbers);
     g_object2.DisplayRandomNumbers(g_mainWindow);
+
+    g_object3.SortClipboardNumbers(g_mainWindow, numbers);
+    InvalidateRect(g_mainWindow, nullptr, TRUE);
 }
 
 int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
@@ -131,10 +134,7 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
    g_mainWindow = hWnd;
    g_object1 = new Object1(hInstance);
    g_object1->SetSendNumbersCallback(SendNumbers);
-   g_object2.SetSortClipboardNumbersCallback([&](HWND hwnd) {
-       g_object3.SortClipboardNumbers(hwnd, numbers);
-	   InvalidateRect(hwnd, nullptr, TRUE); 
-   });
+
 
    ShowWindow(hWnd, nCmdShow);
    UpdateWindow(hWnd);
@@ -162,12 +162,6 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
             // Parse the menu selections:
             switch (wmId)
             {
-            case IDM_ABOUT:
-            {
-                //DialogBox(hInst, MAKEINTRESOURCE(IDD_OBJECT2), hWnd, About);
-                break;
-            }
-
             case ID_OBJECT1_START:
             {
                 g_object1->ShowDialog();
